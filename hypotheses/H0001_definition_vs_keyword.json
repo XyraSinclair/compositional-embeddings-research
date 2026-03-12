@@ -1,0 +1,12 @@
+{
+  "id": "H0001",
+  "title": "Definition handles beat keyword handles",
+  "question": "Does a one-sentence definition outperform a bare keyword handle for the same concept?",
+  "expected_direction": "definition handle yields cleaner and more specific top-k retrieval",
+  "primary_metric": "judged relevance at top-10",
+  "benchmark_family": "definition vs keyword",
+  "disconfirming_evidence": [
+    "Definition does not beat keyword on judged relevance",
+    "Definition only helps for one cherry-picked concept family"
+  ]
+}

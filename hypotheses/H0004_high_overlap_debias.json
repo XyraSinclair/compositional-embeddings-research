@@ -1,0 +1,12 @@
+{
+  "id": "H0004",
+  "title": "High-overlap debias can narrow retrieval but risks intent collapse",
+  "question": "When overlap is high, does debiasing help enough to beat simpler baselines?",
+  "expected_direction": "debiased results become more technically specific but are fragile and must be judged against simpler alternatives",
+  "primary_metric": "judged relevance at top-10 against simpler baseline",
+  "benchmark_family": "high-overlap debias",
+  "disconfirming_evidence": [
+    "High-overlap debias fails to beat better handle text or lexical filtering",
+    "Residual retrieval is too noisy or inconsistent to justify the operator"
+  ]
+}

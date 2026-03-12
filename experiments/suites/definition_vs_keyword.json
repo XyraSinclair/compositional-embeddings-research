@@ -1,0 +1,40 @@
+{
+  "suite_id": "definition_vs_keyword",
+  "title": "Definition handles vs keyword handles",
+  "description": "Compare bare labels against one-sentence definition handles for the same concept.",
+  "question": "Does a sentence definition retrieve a cleaner semantic neighborhood than a keyword handle?",
+  "tags": ["definition-vs-keyword", "baseline"],
+  "variables": {
+    "view": [
+      {
+        "id": "high_score_posts",
+        "sql": "scry.mv_high_score_posts"
+      }
+    ],
+    "limit": [10],
+    "concept": [
+      {
+        "id": "keyword",
+        "text": "mechanistic interpretability"
+      },
+      {
+        "id": "definition",
+        "text": "mechanistic interpretability, reverse-engineering learned circuits and features in neural networks"
+      }
+    ]
+  },
+  "templates": [
+    {
+      "case_id_template": "top_hits__{concept.id}",
+      "description_template": "Top hits for {concept.id} concept handle",
+      "tags": ["top-hits"],
+      "handles": [
+        {
+          "alias": "concept",
+          "text_template": "{concept.text}"
+        }
+      ],
+      "sql_template": "SELECT uri, title, source::text, original_author, original_timestamp, embedding_voyage4 <=> @concept AS distance FROM {view.sql} ORDER BY distance LIMIT {limit};"
+    }
+  ]
+}

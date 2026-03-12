@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hypothesis",
+  "type": "object",
+  "required": ["id", "title", "question", "expected_direction", "primary_metric"],
+  "properties": {
+    "id": {"type": "string"},
+    "title": {"type": "string"},
+    "question": {"type": "string"},
+    "expected_direction": {"type": "string"},
+    "primary_metric": {"type": "string"},
+    "benchmark_family": {"type": "string"},
+    "disconfirming_evidence": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": true
+}

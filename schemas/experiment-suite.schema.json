@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ExperimentSuite",
+  "type": "object",
+  "required": ["suite_id", "title", "description", "question", "templates"],
+  "properties": {
+    "suite_id": {"type": "string"},
+    "title": {"type": "string"},
+    "description": {"type": "string"},
+    "question": {"type": "string"},
+    "tags": {"type": "array", "items": {"type": "string"}},
+    "variables": {"type": "object"},
+    "templates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["case_id_template", "description_template", "sql_template", "handles"],
+        "properties": {
+          "case_id_template": {"type": "string"},
+          "description_template": {"type": "string"},
+          "sql_template": {"type": "string"},
+          "tags": {"type": "array", "items": {"type": "string"}},
+          "handles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["alias", "text_template"],
+              "properties": {
+                "alias": {"type": "string"},
+                "text_template": {"type": "string"}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

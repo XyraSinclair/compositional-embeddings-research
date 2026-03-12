@@ -1,0 +1,12 @@
+{
+  "id": "H0002",
+  "title": "Weak-control debias preserves retrieval while removing mild confounders",
+  "question": "Does debiasing against a weak control mostly preserve the baseline retrieval set?",
+  "expected_direction": "high overlap between raw and debiased top-k with small qualitative drift",
+  "primary_metric": "top-10 overlap",
+  "benchmark_family": "weak-control debias",
+  "disconfirming_evidence": [
+    "Weak-control debias scrambles retrieval",
+    "Debiasing against weak controls consistently reduces judged quality"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "C0004",
+  "title": "Helper semantics must be validated against live runtime behavior",
+  "status": "supported",
+  "confidence": "high",
+  "summary": "A diagnostic or helper should not be trusted because local schema or theory says it exists; the live public surface can drift.",
+  "evidence_refs": [
+    "experiments/suites/high_overlap_debias.json"
+  ],
+  "counterevidence_refs": [],
+  "next_experiments": [
+    "Continuously verify helper semantics against runtime responses",
+    "Promote only runtime-validated helpers into public claims"
+  ]
+}

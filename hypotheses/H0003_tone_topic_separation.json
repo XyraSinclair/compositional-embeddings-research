@@ -1,0 +1,12 @@
+{
+  "id": "H0003",
+  "title": "Contrast-plus-debias can separate tone from topic",
+  "question": "Can contrastive axes plus debiasing retrieve writing style rather than topic mentions?",
+  "expected_direction": "contrast-plus-debias reduces topical contamination relative to raw tone handles",
+  "primary_metric": "undesired-topic rate at top-10",
+  "benchmark_family": "tone vs topic",
+  "disconfirming_evidence": [
+    "Raw tone and debiased tone retrieve equally topical results",
+    "Different pole choices produce unstable, contradictory outputs"
+  ]
+}

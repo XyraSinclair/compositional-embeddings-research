@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Claim",
+  "type": "object",
+  "required": ["id", "title", "status", "confidence", "summary"],
+  "properties": {
+    "id": {"type": "string"},
+    "title": {"type": "string"},
+    "status": {"enum": ["supported", "fragile", "misleading", "unsupported", "open"]},
+    "confidence": {"enum": ["low", "medium", "high"]},
+    "summary": {"type": "string"},
+    "evidence_refs": {"type": "array", "items": {"type": "string"}},
+    "counterevidence_refs": {"type": "array", "items": {"type": "string"}},
+    "next_experiments": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": true
+}

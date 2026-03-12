@@ -1,0 +1,17 @@
+{
+  "id": "C0003",
+  "title": "Contrastive axes can isolate useful discriminative directions",
+  "status": "fragile",
+  "confidence": "medium",
+  "summary": "Contrastive axes work with good poles, but similar poles collapse into noise and weak style signals are easily overread.",
+  "evidence_refs": [
+    "experiments/suites/tone_topic_separation.json"
+  ],
+  "counterevidence_refs": [
+    "Need a dedicated axis-collapse benchmark family"
+  ],
+  "next_experiments": [
+    "Add explicit pole-similarity sweeps",
+    "Measure which vibes produce stable axes and which do not"
+  ]
+}

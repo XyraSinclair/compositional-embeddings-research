@@ -1,0 +1,16 @@
+{
+  "id": "C0002",
+  "title": "Single-axis debiasing is a useful retrieval primitive",
+  "status": "supported",
+  "confidence": "medium",
+  "summary": "Debiasing can expose a cleaner residual query for X-but-not-Y retrieval when the overlap is not extreme.",
+  "evidence_refs": [
+    "experiments/suites/weak_control_debias.json",
+    "experiments/suites/high_overlap_debias.json"
+  ],
+  "counterevidence_refs": [],
+  "next_experiments": [
+    "Measure when debiasing stops beating simpler handle rewriting",
+    "Validate project_onto as a what-got-removed inspection tool"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "C0001",
+  "title": "Definition-style handles outperform bare keyword handles",
+  "status": "supported",
+  "confidence": "medium",
+  "summary": "A short, specific sentence usually retrieves a cleaner concept neighborhood than a bare label.",
+  "evidence_refs": [
+    "experiments/suites/definition_vs_keyword.json"
+  ],
+  "counterevidence_refs": [],
+  "next_experiments": [
+    "Sweep concept families beyond mechanistic interpretability",
+    "Compare sentence definitions against centroid handles"
+  ]
+}

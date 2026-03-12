@@ -1,0 +1,52 @@
+{
+  "suite_id": "tone_topic_separation",
+  "title": "Tone vs topic separation",
+  "description": "Compare raw tone retrieval against contrastive and debiased variants.",
+  "question": "Can contrastive axes plus debiasing reduce topic leakage in style retrieval?",
+  "tags": ["tone-topic", "contrast-axis"],
+  "variables": {
+    "view": [
+      {
+        "id": "high_score_posts",
+        "sql": "scry.mv_high_score_posts"
+      }
+    ],
+    "limit": [10],
+    "variant": [
+      {
+        "id": "raw_humble",
+        "expression": "@humble_tone"
+      },
+      {
+        "id": "contrast",
+        "expression": "contrast_axis(@humble_tone, @proud_tone)"
+      },
+      {
+        "id": "contrast_minus_topic",
+        "expression": "unit_vector(debias_vector(contrast_axis(@humble_tone, @proud_tone), @humility_topic))"
+      }
+    ]
+  },
+  "templates": [
+    {
+      "case_id_template": "top_hits__{variant.id}",
+      "description_template": "Tone/topic retrieval: {variant.id}",
+      "tags": ["top-hits"],
+      "handles": [
+        {
+          "alias": "humble_tone",
+          "text_template": "humble, uncertain, acknowledging limitations, tentative, open to correction"
+        },
+        {
+          "alias": "proud_tone",
+          "text_template": "confident, authoritative, certain, definitive, assertively correct"
+        },
+        {
+          "alias": "humility_topic",
+          "text_template": "humility as a virtue, the importance of being humble, intellectual modesty as a topic"
+        }
+      ],
+      "sql_template": "SELECT uri, title, source::text, original_author, original_timestamp, embedding_voyage4 <=> {variant.expression} AS distance FROM {view.sql} ORDER BY distance LIMIT {limit};"
+    }
+  ]
+}

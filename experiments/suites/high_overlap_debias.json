@@ -1,0 +1,48 @@
+{
+  "suite_id": "high_overlap_debias",
+  "title": "High-overlap debias",
+  "description": "Compare raw and debiased retrieval when the topic and control overlap heavily.",
+  "question": "When overlap is high, does debiasing produce a useful residual or a distorted one?",
+  "tags": ["debias", "high-overlap"],
+  "variables": {
+    "view": [
+      {
+        "id": "high_score_posts",
+        "sql": "scry.mv_high_score_posts"
+      }
+    ],
+    "limit": [10],
+    "variant": [
+      {
+        "id": "raw_mix",
+        "expression": "scale_vector(@mech_interp, 0.6) + scale_vector(@oversight, 0.4)"
+      },
+      {
+        "id": "mix_minus_hype",
+        "expression": "debias_vector(scale_vector(@mech_interp, 0.6) + scale_vector(@oversight, 0.4), @hype)"
+      }
+    ]
+  },
+  "templates": [
+    {
+      "case_id_template": "top_hits__{variant.id}",
+      "description_template": "High-overlap debias retrieval: {variant.id}",
+      "tags": ["top-hits"],
+      "handles": [
+        {
+          "alias": "mech_interp",
+          "text_template": "mechanistic interpretability, reverse-engineering learned circuits and features in neural networks"
+        },
+        {
+          "alias": "oversight",
+          "text_template": "scalable oversight, debate protocols, recursive reward modeling, amplification, ensuring AI systems remain aligned under human supervision"
+        },
+        {
+          "alias": "hype",
+          "text_template": "AI hype, breathless excitement about AI capabilities, revolutionary breakthrough, transformative technology, the future is here"
+        }
+      ],
+      "sql_template": "SELECT uri, title, source::text, original_author, original_timestamp, embedding_voyage4 <=> {variant.expression} AS distance FROM {view.sql} ORDER BY distance LIMIT {limit};"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "suite_id": "weak_control_debias",
+  "title": "Weak-control debias",
+  "description": "Check whether debiasing against a weak control mostly preserves retrieval.",
+  "question": "Does debiasing against a weak confounder behave as a gentle correction instead of a scramble?",
+  "tags": ["debias", "weak-control"],
+  "variables": {
+    "view": [
+      {
+        "id": "high_score_posts",
+        "sql": "scry.mv_high_score_posts"
+      }
+    ],
+    "limit": [10],
+    "variant": [
+      {
+        "id": "raw",
+        "expression": "@axis"
+      },
+      {
+        "id": "debiased",
+        "expression": "debias_vector(@axis, @control)"
+      }
+    ],
+    "axis_text": [
+      {
+        "id": "mech_interp_definition",
+        "text": "mechanistic interpretability, reverse-engineering learned circuits and features in neural networks"
+      }
+    ],
+    "control_text": [
+      {
+        "id": "victorian_poetry",
+        "text": "Victorian poetry, formal verse, 19th-century English poetic style and themes"
+      }
+    ]
+  },
+  "templates": [
+    {
+      "case_id_template": "top_hits__{variant.id}",
+      "description_template": "Weak-control debias retrieval: {variant.id}",
+      "tags": ["top-hits"],
+      "handles": [
+        {
+          "alias": "axis",
+          "text_template": "{axis_text.text}"
+        },
+        {
+          "alias": "control",
+          "text_template": "{control_text.text}"
+        }
+      ],
+      "sql_template": "SELECT uri, title, source::text, original_author, original_timestamp, embedding_voyage4 <=> {variant.expression} AS distance FROM {view.sql} ORDER BY distance LIMIT {limit};"
+    }
+  ]
+}
