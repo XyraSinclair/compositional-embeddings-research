@@ -61,6 +61,7 @@ Every serious report should include these families:
 6. Simpler-baseline challenge.
 7. Queryable-vibes sweep.
 8. Normalization ablation.
+9. Judged adjudication loops.
 
 ## Minimum Recorded Fields
 
@@ -74,6 +75,10 @@ For each case:
 - raw result JSON,
 - top-k human judgment when available,
 - notes on failure or ambiguity.
+
+For judged runs, initialize a scoring sheet with `cer init-judgments` and ingest
+it with `cer ingest-judgments` so the evidence becomes queryable rather than
+remaining a loose note.
 
 ## Metrics We Actually Care About
 

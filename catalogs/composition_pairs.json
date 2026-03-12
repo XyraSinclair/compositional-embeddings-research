@@ -1,0 +1,14 @@
+[
+  {
+    "id": "mech_interp_plus_oversight",
+    "a_text": "mechanistic interpretability, reverse-engineering learned circuits and features in neural networks",
+    "b_text": "scalable oversight, debate protocols, recursive reward modeling, amplification, ensuring AI systems remain aligned under human supervision",
+    "control_text": "AI hype, breathless excitement about AI capabilities, revolutionary breakthrough, transformative technology, the future is here"
+  },
+  {
+    "id": "rigor_plus_clarity",
+    "a_text": "rigorous writing, semantic precision, explicit assumptions, carefully bounded claims, exact argument structure",
+    "b_text": "clarity, plain language explanation, transparent reasoning, accessible communication without vagueness",
+    "control_text": "marketing rhetoric, grandiose positioning, persuasive hype, sweeping promises, promotional framing"
+  }
+]

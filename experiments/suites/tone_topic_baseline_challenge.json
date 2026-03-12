@@ -1,0 +1,60 @@
+{
+  "suite_id": "tone_topic_baseline_challenge",
+  "title": "Tone/topic baseline challenge",
+  "description": "Compare fancy tone composition against simpler alternatives.",
+  "question": "Does contrast-plus-debias beat simpler handle rewriting for tone/topic separation?",
+  "tags": ["baseline-challenge", "tone-topic"],
+  "variables": {
+    "view": [
+      {
+        "id": "high_score_posts",
+        "sql": "scry.mv_high_score_posts"
+      }
+    ],
+    "limit": [10],
+    "variant": [
+      {
+        "id": "raw_humble",
+        "expression": "@humble_raw"
+      },
+      {
+        "id": "rewritten_humble",
+        "expression": "@humble_rewritten"
+      },
+      {
+        "id": "contrast",
+        "expression": "contrast_axis(@humble_raw, @proud_tone)"
+      },
+      {
+        "id": "contrast_minus_topic",
+        "expression": "unit_vector(debias_vector(contrast_axis(@humble_raw, @proud_tone), @humility_topic))"
+      }
+    ]
+  },
+  "templates": [
+    {
+      "case_id_template": "tone_challenge__{variant.id}",
+      "description_template": "Tone/topic baseline challenge: {variant.id}",
+      "tags": ["top-hits", "baseline-challenge"],
+      "handles": [
+        {
+          "alias": "humble_raw",
+          "text_template": "humble, uncertain, acknowledging limitations, tentative, open to correction"
+        },
+        {
+          "alias": "humble_rewritten",
+          "text_template": "writing style that sounds careful, self-questioning, limited in scope, and corrigible, without being about humility as a topic"
+        },
+        {
+          "alias": "proud_tone",
+          "text_template": "confident, authoritative, certain, definitive, assertively correct"
+        },
+        {
+          "alias": "humility_topic",
+          "text_template": "humility as a virtue, the importance of being humble, intellectual modesty as a topic"
+        }
+      ],
+      "sql_template": "SELECT uri, title, source::text, original_author, original_timestamp, embedding_voyage4 <=> {variant.expression} AS distance FROM {view.sql} ORDER BY distance LIMIT {limit};"
+    }
+  ]
+}

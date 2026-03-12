@@ -52,6 +52,7 @@ cer validate experiments/suites/definition_vs_keyword.json
 cer expand experiments/suites/definition_vs_keyword.json
 cer run experiments/suites/definition_vs_keyword.json --max-cases 2
 cer summary
+cer init-judgments 20260312T031149Z__definition_vs_keyword --out judgments/example.json
 cer render-report --out reports/generated/latest.md
 ```
 
@@ -76,6 +77,12 @@ supporting richer private-key workflows.
 - Execute a suite against the live Scry API, persist exact artifacts, and index
   the run in SQLite.
 
+`cer init-judgments <run_id> --out judgments/file.json`
+- Create a human-editable scoring template from a recorded run.
+
+`cer ingest-judgments judgments/file.json`
+- Import completed judgments into SQLite so reports can use them.
+
 `cer summary`
 - Show recent suite runs and case outcomes.
 
@@ -86,9 +93,11 @@ supporting richer private-key workflows.
 
 ```text
 claims/                 claim register
+catalogs/               file-backed variable sources for large sweeps
 docs/                   methodology and research protocols
 experiments/suites/     replayable experiment definitions
 hypotheses/             hypothesis register
+judgments/              human scoring sheets
 schemas/                JSON schemas for the registries
 src/                    lightweight Python runner and storage code
 tests/                  stdlib test suite
@@ -113,3 +122,4 @@ REPORT.md               living synthesis report
    evidence ledger.
 4. Add large experiment matrices that can sweep concept families, corpora,
    operators, and diagnostics exhaustively.
+5. Keep turning raw run artifacts into adjudicated evidence rather than vibes.

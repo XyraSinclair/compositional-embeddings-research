@@ -1,0 +1,22 @@
+[
+  {
+    "id": "guilt",
+    "text": "guilt, self-reproach, feeling morally implicated, apologetic self-assessment, lingering responsibility after wrongdoing"
+  },
+  {
+    "id": "depression",
+    "text": "depression, heaviness, low affect, diminished agency, bleakness, numb self-observation"
+  },
+  {
+    "id": "ultrawattagedness",
+    "text": "ultrawattagedness, extreme energetic intensity, overclocked ambition, electric forcefulness, maximal drive and voltage"
+  },
+  {
+    "id": "tenderness",
+    "text": "tenderness, gentle care, emotional softness, affectionate attention, delicate concern for another person"
+  },
+  {
+    "id": "paranoia",
+    "text": "paranoia, suspicious pattern detection, fear of hidden intent, constant threat monitoring, conspiratorial vigilance"
+  }
+]

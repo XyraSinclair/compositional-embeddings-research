@@ -1,0 +1,10 @@
+[
+  {
+    "id": "high_score_posts",
+    "sql": "scry.mv_high_score_posts"
+  },
+  {
+    "id": "high_karma_comments",
+    "sql": "scry.mv_high_karma_comments"
+  }
+]

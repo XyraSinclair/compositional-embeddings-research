@@ -49,6 +49,29 @@ class ResearchStore:
                   error_text TEXT,
                   UNIQUE (run_id, case_id)
                 );
+
+                CREATE TABLE IF NOT EXISTS judgment_imports (
+                  import_id TEXT PRIMARY KEY,
+                  run_id TEXT NOT NULL,
+                  file_path TEXT NOT NULL,
+                  imported_at TEXT NOT NULL
+                );
+
+                CREATE TABLE IF NOT EXISTS case_judgments (
+                  id INTEGER PRIMARY KEY AUTOINCREMENT,
+                  import_id TEXT NOT NULL,
+                  run_id TEXT NOT NULL,
+                  case_id TEXT NOT NULL,
+                  rank INTEGER NOT NULL,
+                  uri TEXT,
+                  title TEXT,
+                  source TEXT,
+                  relevant INTEGER,
+                  undesired_topic INTEGER,
+                  note TEXT,
+                  row_payload TEXT NOT NULL,
+                  UNIQUE (import_id, run_id, case_id, rank)
+                );
                 """
             )
 
@@ -133,11 +156,13 @@ class ResearchStore:
                   sr.completed_at,
                   sr.status,
                   sr.case_count,
-                  COUNT(cr.id) AS recorded_cases,
-                  SUM(CASE WHEN cr.status = 'ok' THEN 1 ELSE 0 END) AS ok_cases,
-                  SUM(CASE WHEN cr.status = 'failed' THEN 1 ELSE 0 END) AS failed_cases
+                  COUNT(DISTINCT cr.id) AS recorded_cases,
+                  COUNT(DISTINCT CASE WHEN cr.status = 'ok' THEN cr.id END) AS ok_cases,
+                  COUNT(DISTINCT CASE WHEN cr.status = 'failed' THEN cr.id END) AS failed_cases,
+                  COUNT(DISTINCT cj.id) AS judged_rows
                 FROM suite_runs sr
                 LEFT JOIN case_runs cr ON cr.run_id = sr.run_id
+                LEFT JOIN case_judgments cj ON cj.run_id = sr.run_id
                 GROUP BY sr.run_id
                 ORDER BY sr.started_at DESC
                 LIMIT ?
@@ -162,6 +187,62 @@ class ResearchStore:
             "suite": dict(suite_row),
             "cases": [dict(row) for row in case_rows],
         }
+
+    def record_judgment_import(
+        self,
+        *,
+        import_id: str,
+        run_id: str,
+        file_path: str,
+        imported_at: str,
+    ) -> None:
+        with self._connect() as connection:
+            connection.execute(
+                """
+                INSERT OR REPLACE INTO judgment_imports (
+                  import_id, run_id, file_path, imported_at
+                ) VALUES (?, ?, ?, ?)
+                """,
+                (import_id, run_id, file_path, imported_at),
+            )
+
+    def record_case_judgments(
+        self,
+        *,
+        import_id: str,
+        run_id: str,
+        case_id: str,
+        rows: List[Dict[str, Any]],
+    ) -> None:
+        with self._connect() as connection:
+            for row in rows:
+                connection.execute(
+                    """
+                    INSERT OR REPLACE INTO case_judgments (
+                      import_id, run_id, case_id, rank, uri, title, source,
+                      relevant, undesired_topic, note, row_payload
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        import_id,
+                        run_id,
+                        case_id,
+                        int(row["rank"]),
+                        row.get("uri"),
+                        row.get("title"),
+                        row.get("source"),
+                        _coerce_optional_bool(row.get("labels", {}).get("relevant")),
+                        _coerce_optional_bool(row.get("labels", {}).get("undesired_topic")),
+                        row.get("labels", {}).get("note"),
+                        json.dumps(row, sort_keys=True),
+                    ),
+                )
+
+
+def _coerce_optional_bool(value: Any) -> Optional[int]:
+    if value is None:
+        return None
+    return 1 if bool(value) else 0
 
 
 def write_json(path: Path, payload: Any) -> None:

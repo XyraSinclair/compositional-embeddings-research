@@ -1,0 +1,30 @@
+{
+  "suite_id": "vibe_queryability_sweep",
+  "title": "Queryable vibes sweep",
+  "description": "Run the same retrieval protocol across a catalog of vibes and surfaces.",
+  "question": "Which vibes produce coherent top-k neighborhoods and which ones collapse into topic soup or noise?",
+  "tags": ["vibes", "sweep"],
+  "variables": {
+    "vibe": {
+      "from_json": "../../catalogs/vibes.json"
+    },
+    "view": {
+      "from_json": "../../catalogs/views.json"
+    },
+    "limit": [10]
+  },
+  "templates": [
+    {
+      "case_id_template": "{vibe.id}__{view.id}",
+      "description_template": "Top hits for vibe {vibe.id} on {view.id}",
+      "tags": ["top-hits", "vibe"],
+      "handles": [
+        {
+          "alias": "vibe",
+          "text_template": "{vibe.text}"
+        }
+      ],
+      "sql_template": "SELECT uri, title, source::text, original_author, original_timestamp, embedding_voyage4 <=> @vibe AS distance FROM {view.sql} ORDER BY distance LIMIT {limit};"
+    }
+  ]
+}

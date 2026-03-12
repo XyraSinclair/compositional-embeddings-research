@@ -4,7 +4,7 @@ import itertools
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Mapping
+from typing import Any, Dict, List, Mapping
 
 from .template import render_template
 
@@ -79,7 +79,7 @@ class SuiteSpec:
     templates: List[CaseTemplate]
 
     @classmethod
-    def from_dict(cls, payload: Mapping[str, Any]) -> "SuiteSpec":
+    def from_dict(cls, payload: Mapping[str, Any], *, base_dir: Path | None = None) -> "SuiteSpec":
         suite_id = str(payload["suite_id"]).strip()
         title = str(payload["title"]).strip()
         description = str(payload["description"]).strip()
@@ -89,9 +89,10 @@ class SuiteSpec:
 
         variables: Dict[str, List[Any]] = {}
         for name, values in dict(payload.get("variables", {})).items():
-            if not isinstance(values, list) or not values:
-                raise ValueError(f"Variable {name!r} must be a non-empty list")
-            variables[str(name)] = values
+            resolved_values = resolve_variable_values(values, base_dir=base_dir)
+            if not resolved_values:
+                raise ValueError(f"Variable {name!r} must resolve to a non-empty list")
+            variables[str(name)] = resolved_values
 
         templates = [CaseTemplate.from_dict(item) for item in payload.get("templates", [])]
         if not templates:
@@ -146,4 +147,25 @@ def expand_variable_contexts(variables: Mapping[str, List[Any]]) -> List[Dict[st
 
 def load_suite(path: Path) -> SuiteSpec:
     payload = json.loads(path.read_text(encoding="utf-8"))
-    return SuiteSpec.from_dict(payload)
+    return SuiteSpec.from_dict(payload, base_dir=path.parent)
+
+
+def resolve_variable_values(payload: Any, *, base_dir: Path | None) -> List[Any]:
+    if isinstance(payload, list):
+        return payload
+
+    if isinstance(payload, Mapping) and "from_json" in payload:
+        if base_dir is None:
+            raise ValueError("Cannot resolve from_json without a base directory")
+        source_path = base_dir / str(payload["from_json"])
+        loaded = json.loads(source_path.read_text(encoding="utf-8"))
+        if "key" in payload:
+            key = str(payload["key"])
+            if not isinstance(loaded, Mapping) or key not in loaded:
+                raise ValueError(f"JSON source {source_path} does not contain key {key!r}")
+            loaded = loaded[key]
+        if not isinstance(loaded, list):
+            raise ValueError(f"JSON source {source_path} must resolve to a list")
+        return loaded
+
+    raise ValueError(f"Unsupported variable source: {payload!r}")

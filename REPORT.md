@@ -46,3 +46,4 @@ retrieval?
 - When do centroids outperform sentence handles?
 - Which diagnostics predict failure before a human looks at the results?
 - What is the simplest baseline that each fancy operator must beat?
+- When does explicit normalization matter enough to survive judged evaluation?

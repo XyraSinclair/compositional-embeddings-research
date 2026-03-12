@@ -1,9 +1,11 @@
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
 from typing import Sequence
 
+from .judging import build_judgment_template, ingest_judgment_file
 from .models import load_suite
 from .report import render_run_summary_markdown
 from .runner import SuiteRunner
@@ -38,6 +40,16 @@ def build_parser() -> argparse.ArgumentParser:
     render.add_argument("--db", type=Path, default=Path("state/research.sqlite"))
     render.add_argument("--limit", type=int, default=50)
     render.add_argument("--out", type=Path, required=True)
+
+    init_judgments = subparsers.add_parser("init-judgments", help="Create a judgment template from a run")
+    init_judgments.add_argument("run_id")
+    init_judgments.add_argument("--db", type=Path, default=Path("state/research.sqlite"))
+    init_judgments.add_argument("--top-k", type=int, default=10)
+    init_judgments.add_argument("--out", type=Path, required=True)
+
+    ingest = subparsers.add_parser("ingest-judgments", help="Ingest a completed judgment file into SQLite")
+    ingest.add_argument("file", type=Path)
+    ingest.add_argument("--db", type=Path, default=Path("state/research.sqlite"))
 
     return parser
 
@@ -86,13 +98,14 @@ def cmd_summary(db_path: Path, limit: int) -> int:
         return 0
     for row in rows:
         print(
-            "{run_id}\t{suite_id}\t{status}\t{ok_cases}/{case_count}\t{failed_cases}\t{started_at}".format(
+            "{run_id}\t{suite_id}\t{status}\t{ok_cases}/{case_count}\t{failed_cases}\tjudged={judged_rows}\t{started_at}".format(
                 run_id=row["run_id"],
                 suite_id=row["suite_id"],
                 status=row["status"],
                 ok_cases=row.get("ok_cases") or 0,
                 case_count=row["case_count"],
                 failed_cases=row.get("failed_cases") or 0,
+                judged_rows=row.get("judged_rows") or 0,
                 started_at=row["started_at"],
             )
         )
@@ -105,6 +118,26 @@ def cmd_render_report(db_path: Path, limit: int, out_path: Path) -> int:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(markdown, encoding="utf-8")
     print(str(out_path))
+    return 0
+
+
+def cmd_init_judgments(db_path: Path, run_id: str, top_k: int, out_path: Path) -> int:
+    store = ResearchStore(db_path)
+    payload = build_judgment_template(store, run_id, top_k=top_k)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    print(str(out_path))
+    return 0
+
+
+def cmd_ingest_judgments(db_path: Path, file_path: Path) -> int:
+    store = ResearchStore(db_path)
+    summary = ingest_judgment_file(store, file_path)
+    print(
+        "import_id={import_id} run_id={run_id} cases={ingested_cases} rows={ingested_rows}".format(
+            **summary
+        )
+    )
     return 0
 
 
@@ -130,5 +163,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         return cmd_summary(args.db, args.limit)
     if args.command == "render-report":
         return cmd_render_report(args.db, args.limit, args.out)
+    if args.command == "init-judgments":
+        return cmd_init_judgments(args.db, args.run_id, args.top_k, args.out)
+    if args.command == "ingest-judgments":
+        return cmd_ingest_judgments(args.db, args.file)
     parser.error(f"Unhandled command: {args.command}")
     return 2
