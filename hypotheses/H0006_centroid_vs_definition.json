@@ -1,0 +1,12 @@
+{
+  "id": "H0006",
+  "title": "Tight centroids can beat single definitions for some concepts but not by default",
+  "question": "When does a centroid of several seeds outperform one strong sentence handle?",
+  "expected_direction": "Centroids occasionally win for concepts with diverse exemplars, but single definitions remain the stronger default primitive.",
+  "primary_metric": "judged relevance at top-10 for centroid versus definition",
+  "benchmark_family": "centroid versus definition",
+  "disconfirming_evidence": [
+    "Centroids consistently dominate definitions across concept families",
+    "Centroids are too unstable or noisy to outperform a single strong definition anywhere"
+  ]
+}

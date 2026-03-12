@@ -37,6 +37,7 @@ This repo is explicitly designed to answer questions like:
 ## Current Output Surfaces
 
 - `REPORT.md` - living public-facing synthesis
+- `campaigns/` - multi-suite benchmark programs
 - `claims/` - machine-readable claim register
 - `hypotheses/` - hypothesis registry
 - `experiments/suites/` - replayable experiment suites
@@ -51,7 +52,10 @@ python3 -m pip install -e .
 cer validate experiments/suites/definition_vs_keyword.json
 cer expand experiments/suites/definition_vs_keyword.json
 cer run experiments/suites/definition_vs_keyword.json --max-cases 2
+cer validate-campaign campaigns/foundation_benchmark.json
+cer run-campaign campaigns/foundation_benchmark.json --max-suites 2 --default-max-cases 1
 cer summary
+cer campaign-summary
 cer init-judgments 20260312T031149Z__definition_vs_keyword --out judgments/example.json
 cer render-report --out reports/generated/latest.md
 ```
@@ -76,6 +80,15 @@ supporting richer private-key workflows.
 `cer run <suite.json>`
 - Execute a suite against the live Scry API, persist exact artifacts, and index
   the run in SQLite.
+- Supports `--case-offset` and `--case-pattern` so a large suite can be sharded
+  or subsetted without editing the suite definition.
+
+`cer validate-campaign <campaign.json>`
+- Validate a multi-suite campaign.
+
+`cer run-campaign <campaign.json>`
+- Execute a benchmark program spanning multiple suites and persist a campaign
+  manifest plus per-suite run records.
 
 `cer init-judgments <run_id> --out judgments/file.json`
 - Create a human-editable scoring template from a recorded run.
@@ -86,12 +99,22 @@ supporting richer private-key workflows.
 `cer summary`
 - Show recent suite runs and case outcomes.
 
+`cer campaign-summary`
+- Show recent campaign runs and target outcomes.
+
+`cer judged-summary`
+- Show judged relevance and undesired-topic rates by case.
+
+`cer compare-runs <run_a> <run_b>`
+- Compare overlapping case IDs between two runs to inspect top-k overlap.
+
 `cer render-report`
-- Render a lightweight markdown summary from the SQLite run index.
+- Render a markdown report from suite runs, campaign runs, and judged metrics.
 
 ## Repo Layout
 
 ```text
+campaigns/              multi-suite benchmark programs
 claims/                 claim register
 catalogs/               file-backed variable sources for large sweeps
 docs/                   methodology and research protocols
@@ -115,11 +138,11 @@ REPORT.md               living synthesis report
 
 ## Near-Term Priorities
 
-1. Build out benchmark families for definition-vs-keyword, weak-control
-   debias, high-overlap debias, tone-vs-topic, and axis collapse.
-2. Add adjudication workflows for human scoring of top-k outputs.
+1. Populate campaigns that can be rerun after live product changes without
+   manually reassembling a benchmark set.
+2. Add more judged runs so hypotheses can actually be promoted or downgraded.
 3. Grow the claim register from a handful of seed claims into a durable public
    evidence ledger.
-4. Add large experiment matrices that can sweep concept families, corpora,
-   operators, and diagnostics exhaustively.
+4. Add larger matrices and campaign shards that can scale toward 100,000-case
+   research programs without losing traceability.
 5. Keep turning raw run artifacts into adjudicated evidence rather than vibes.

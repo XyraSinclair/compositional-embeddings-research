@@ -1,0 +1,59 @@
+{
+  "campaign_id": "foundation_benchmark",
+  "title": "Foundation benchmark",
+  "description": "Core benchmark family covering wording, centroids, debias, tone/topic, queryable vibes, axis collapse, and chain depth.",
+  "question": "Which compositional embedding operations survive baseline pressure across the main benchmark families?",
+  "tags": ["foundation", "benchmark"],
+  "targets": [
+    {
+      "target_id": "definition_vs_keyword",
+      "suite": "../experiments/suites/definition_vs_keyword.json",
+      "notes": "Baseline wording benchmark."
+    },
+    {
+      "target_id": "definition_wording_ablation",
+      "suite": "../experiments/suites/definition_wording_ablation.json",
+      "notes": "Keyword vs phrase vs full-definition wording."
+    },
+    {
+      "target_id": "centroid_vs_definition",
+      "suite": "../experiments/suites/centroid_vs_definition.json",
+      "notes": "Centroid handles versus single definition handles."
+    },
+    {
+      "target_id": "weak_control_debias",
+      "suite": "../experiments/suites/weak_control_debias.json",
+      "notes": "Single-axis debias under weak confounding."
+    },
+    {
+      "target_id": "high_overlap_debias",
+      "suite": "../experiments/suites/high_overlap_debias.json",
+      "notes": "Debias in overlap-heavy settings."
+    },
+    {
+      "target_id": "normalization_ablation",
+      "suite": "../experiments/suites/normalization_ablation.json",
+      "notes": "Raw versus normalized mixes and debias."
+    },
+    {
+      "target_id": "tone_topic_baseline_challenge",
+      "suite": "../experiments/suites/tone_topic_baseline_challenge.json",
+      "notes": "Fancy tone composition must beat plain wording."
+    },
+    {
+      "target_id": "vibe_queryability_sweep",
+      "suite": "../experiments/suites/vibe_queryability_sweep.json",
+      "notes": "Broad vibe sweep across views."
+    },
+    {
+      "target_id": "axis_collapse_stress",
+      "suite": "../experiments/suites/axis_collapse_stress.json",
+      "notes": "Good and bad pole pairs to test contrast collapse."
+    },
+    {
+      "target_id": "composition_chain_stress",
+      "suite": "../experiments/suites/composition_chain_stress.json",
+      "notes": "Do deeper transformation chains degrade retrieval?"
+    }
+  ]
+}

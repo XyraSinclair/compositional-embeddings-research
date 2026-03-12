@@ -1,0 +1,12 @@
+{
+  "id": "H0005",
+  "title": "Definition handles beat keywords mainly because of linguistic specification",
+  "question": "Does the win come from full semantic specification rather than just concept selection?",
+  "expected_direction": "Full definitions beat short phrases, which beat bare keywords on judged top-k relevance.",
+  "primary_metric": "judged relevance at top-10 across wording variants",
+  "benchmark_family": "definition wording ablation",
+  "disconfirming_evidence": [
+    "Short phrases match full definitions once concept choice is held fixed",
+    "Keyword handles perform similarly after reruns and judged review"
+  ]
+}

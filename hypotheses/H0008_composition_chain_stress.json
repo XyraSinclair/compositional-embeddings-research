@@ -1,0 +1,12 @@
+{
+  "id": "H0008",
+  "title": "Deeper composition chains usually degrade retrieval",
+  "question": "At what chain depth do additional vector operations stop helping?",
+  "expected_direction": "Simple mixes and single debias operations beat deeper multi-transform chains on judged relevance and interpretability.",
+  "primary_metric": "judged relevance at top-10 for each chain depth variant",
+  "benchmark_family": "composition chain stress",
+  "disconfirming_evidence": [
+    "Deeper chains consistently outperform simpler variants",
+    "Added transformation depth produces clear gains without reducing interpretability"
+  ]
+}

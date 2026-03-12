@@ -3,7 +3,6 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -40,9 +39,21 @@ class SuiteRunner:
         self.store = store
         self.artifacts_root = artifacts_root
 
-    def run_suite(self, spec_path: Path, max_cases: Optional[int] = None) -> Dict[str, Any]:
+    def run_suite(
+        self,
+        spec_path: Path,
+        *,
+        max_cases: Optional[int] = None,
+        case_offset: int = 0,
+        case_pattern: Optional[str] = None,
+    ) -> Dict[str, Any]:
         suite = load_suite(spec_path)
         cases = suite.expand_cases()
+        if case_pattern:
+            pattern = re.compile(case_pattern)
+            cases = [case for case in cases if pattern.search(case.case_id)]
+        if case_offset:
+            cases = cases[case_offset:]
         if max_cases is not None:
             cases = cases[:max_cases]
 

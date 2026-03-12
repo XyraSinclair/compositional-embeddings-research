@@ -166,6 +166,22 @@ def resolve_variable_values(payload: Any, *, base_dir: Path | None) -> List[Any]
             loaded = loaded[key]
         if not isinstance(loaded, list):
             raise ValueError(f"JSON source {source_path} must resolve to a list")
+        if "ids" in payload:
+            wanted_ids = {str(item) for item in payload["ids"]}
+            loaded = [
+                item
+                for item in loaded
+                if isinstance(item, Mapping) and str(item.get("id")) in wanted_ids
+            ]
+        offset = int(payload.get("offset", 0))
+        if offset < 0:
+            raise ValueError("JSON source offset must be non-negative")
+        loaded = loaded[offset:]
+        if "limit" in payload:
+            limit = int(payload["limit"])
+            if limit < 0:
+                raise ValueError("JSON source limit must be non-negative")
+            loaded = loaded[:limit]
         return loaded
 
     raise ValueError(f"Unsupported variable source: {payload!r}")

@@ -1,0 +1,50 @@
+{
+  "suite_id": "centroid_vs_definition",
+  "title": "Centroid versus definition",
+  "description": "Compare a single full definition handle against a centroid built from several shorter seeds.",
+  "question": "When is a centroid of semantically tight seeds better than one strong sentence handle?",
+  "tags": ["centroid", "definition"],
+  "variables": {
+    "concept": {
+      "from_json": "../../catalogs/concepts.json"
+    },
+    "view": {
+      "from_json": "../../catalogs/views.json"
+    },
+    "limit": [10]
+  },
+  "templates": [
+    {
+      "case_id_template": "{concept.id}__{view.id}__definition",
+      "description_template": "Definition handle for {concept.id} on {view.id}",
+      "tags": ["definition"],
+      "handles": [
+        {
+          "alias": "definition",
+          "text_template": "{concept.definition}"
+        }
+      ],
+      "sql_template": "SELECT uri, title, source::text, original_author, original_timestamp, embedding_voyage4 <=> @definition AS distance FROM {view.sql} ORDER BY distance LIMIT {limit};"
+    },
+    {
+      "case_id_template": "{concept.id}__{view.id}__centroid",
+      "description_template": "Centroid handle for {concept.id} on {view.id}",
+      "tags": ["centroid"],
+      "handles": [
+        {
+          "alias": "seed_a",
+          "text_template": "{concept.seed_a}"
+        },
+        {
+          "alias": "seed_b",
+          "text_template": "{concept.seed_b}"
+        },
+        {
+          "alias": "seed_c",
+          "text_template": "{concept.seed_c}"
+        }
+      ],
+      "sql_template": "SELECT uri, title, source::text, original_author, original_timestamp, embedding_voyage4 <=> unit_vector(scale_vector(@seed_a, 0.3333333333) + scale_vector(@seed_b, 0.3333333333) + scale_vector(@seed_c, 0.3333333333)) AS distance FROM {view.sql} ORDER BY distance LIMIT {limit};"
+    }
+  ]
+}

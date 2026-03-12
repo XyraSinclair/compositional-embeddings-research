@@ -26,3 +26,6 @@ This repo should be able to scale from:
 
 The current suite format is intentionally simple enough to diff and review by
 hand.
+
+When many suites belong to one benchmark program, bundle them under
+`campaigns/` instead of relying on shell history as the source of truth.

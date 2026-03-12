@@ -1,0 +1,61 @@
+{
+  "suite_id": "composition_chain_stress",
+  "title": "Composition chain stress",
+  "description": "Compare simple operators against increasingly deep transformation chains.",
+  "question": "At what point does adding more vector algebra stop helping and start degrading retrieval?",
+  "tags": ["composition-chain", "stress"],
+  "variables": {
+    "pair": {
+      "from_json": "../../catalogs/composition_pairs.json"
+    },
+    "view": {
+      "from_json": "../../catalogs/views.json",
+      "limit": 1
+    },
+    "limit": [10],
+    "variant": [
+      {
+        "id": "left_only",
+        "expression": "@left"
+      },
+      {
+        "id": "simple_mix",
+        "expression": "unit_vector(scale_vector(@left, 0.7) + scale_vector(@right, 0.3))"
+      },
+      {
+        "id": "mix_minus_control",
+        "expression": "unit_vector(debias_vector(scale_vector(@left, 0.7) + scale_vector(@right, 0.3), @control))"
+      },
+      {
+        "id": "double_debias_chain",
+        "expression": "unit_vector(debias_vector(debias_vector(scale_vector(@left, 0.7) + scale_vector(@right, 0.3), @control), @generic_background))"
+      }
+    ]
+  },
+  "templates": [
+    {
+      "case_id_template": "{pair.id}__{view.id}__{variant.id}",
+      "description_template": "Composition chain stress for {pair.id} on {view.id}: {variant.id}",
+      "tags": ["composition-chain"],
+      "handles": [
+        {
+          "alias": "left",
+          "text_template": "{pair.a_text}"
+        },
+        {
+          "alias": "right",
+          "text_template": "{pair.b_text}"
+        },
+        {
+          "alias": "control",
+          "text_template": "{pair.control_text}"
+        },
+        {
+          "alias": "generic_background",
+          "text_template": "generic broad discussion of the subject area without the specific technical or stylistic target"
+        }
+      ],
+      "sql_template": "SELECT uri, title, source::text, original_author, original_timestamp, embedding_voyage4 <=> {variant.expression} AS distance FROM {view.sql} ORDER BY distance LIMIT {limit};"
+    }
+  ]
+}

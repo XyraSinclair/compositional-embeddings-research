@@ -1,0 +1,54 @@
+{
+  "suite_id": "definition_wording_ablation",
+  "title": "Definition wording ablation",
+  "description": "Compare keyword, short phrase, and full definition handles for the same concept.",
+  "question": "How much of the advantage comes from concept choice versus the level of linguistic specification?",
+  "tags": ["wording", "ablation"],
+  "variables": {
+    "concept": {
+      "from_json": "../../catalogs/concepts.json"
+    },
+    "view": {
+      "from_json": "../../catalogs/views.json"
+    },
+    "limit": [10]
+  },
+  "templates": [
+    {
+      "case_id_template": "{concept.id}__{view.id}__keyword",
+      "description_template": "Keyword handle for {concept.id} on {view.id}",
+      "tags": ["wording", "keyword"],
+      "handles": [
+        {
+          "alias": "concept",
+          "text_template": "{concept.keyword}"
+        }
+      ],
+      "sql_template": "SELECT uri, title, source::text, original_author, original_timestamp, embedding_voyage4 <=> @concept AS distance FROM {view.sql} ORDER BY distance LIMIT {limit};"
+    },
+    {
+      "case_id_template": "{concept.id}__{view.id}__short_phrase",
+      "description_template": "Short phrase handle for {concept.id} on {view.id}",
+      "tags": ["wording", "phrase"],
+      "handles": [
+        {
+          "alias": "concept",
+          "text_template": "{concept.short_phrase}"
+        }
+      ],
+      "sql_template": "SELECT uri, title, source::text, original_author, original_timestamp, embedding_voyage4 <=> @concept AS distance FROM {view.sql} ORDER BY distance LIMIT {limit};"
+    },
+    {
+      "case_id_template": "{concept.id}__{view.id}__definition",
+      "description_template": "Definition handle for {concept.id} on {view.id}",
+      "tags": ["wording", "definition"],
+      "handles": [
+        {
+          "alias": "concept",
+          "text_template": "{concept.definition}"
+        }
+      ],
+      "sql_template": "SELECT uri, title, source::text, original_author, original_timestamp, embedding_voyage4 <=> @concept AS distance FROM {view.sql} ORDER BY distance LIMIT {limit};"
+    }
+  ]
+}

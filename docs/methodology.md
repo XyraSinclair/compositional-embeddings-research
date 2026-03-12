@@ -54,14 +54,18 @@ Use for core product positioning.
 Every serious report should include these families:
 
 1. Definition vs keyword.
-2. Weak-control debias.
-3. High-overlap debias.
-4. Tone vs topic.
-5. Axis collapse.
-6. Simpler-baseline challenge.
-7. Queryable-vibes sweep.
-8. Normalization ablation.
-9. Judged adjudication loops.
+2. Definition wording ablation.
+3. Centroid versus definition.
+4. Weak-control debias.
+5. High-overlap debias.
+6. Tone vs topic.
+7. Axis collapse.
+8. Simpler-baseline challenge.
+9. Queryable-vibes sweep.
+10. Normalization ablation.
+11. Composition-chain stress.
+12. Judged adjudication loops.
+13. Multi-suite campaign reruns after runtime changes.
 
 ## Minimum Recorded Fields
 
@@ -79,6 +83,10 @@ For each case:
 For judged runs, initialize a scoring sheet with `cer init-judgments` and ingest
 it with `cer ingest-judgments` so the evidence becomes queryable rather than
 remaining a loose note.
+
+For larger benchmark programs, define a campaign under `campaigns/` and execute
+it with `cer run-campaign` so the exact suite set and execution controls remain
+versioned and replayable.
 
 ## Metrics We Actually Care About
 

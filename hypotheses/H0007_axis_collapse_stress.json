@@ -1,0 +1,12 @@
+{
+  "id": "H0007",
+  "title": "Contrastive axes fail predictably when the poles are too entangled",
+  "question": "Can we distinguish low-risk contrastive pairs from collapse-prone ones before looking at outputs?",
+  "expected_direction": "Well-separated poles yield coherent contrastive neighborhoods; high-overlap poles collapse into weak or distorted retrieval.",
+  "primary_metric": "judged relevance at top-10 plus overlap with simpler pole baselines",
+  "benchmark_family": "axis collapse stress",
+  "disconfirming_evidence": [
+    "High-risk poles perform as well as low-risk poles under judged evaluation",
+    "Contrastive axes remain strong even when the poles are semantically adjacent"
+  ]
+}

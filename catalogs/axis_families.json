@@ -1,0 +1,30 @@
+[
+  {
+    "id": "humble_vs_proud",
+    "risk": "low",
+    "positive_text": "humble, uncertain, acknowledging limitations, tentative, open to correction",
+    "negative_text": "proud, certain, self-assured, authoritative, assertively correct",
+    "topic_text": "humility as a virtue, being humble, intellectual modesty as a topic"
+  },
+  {
+    "id": "careful_vs_hype",
+    "risk": "low",
+    "positive_text": "careful, rigorous, explicit about assumptions, bounded in scope, technically precise",
+    "negative_text": "hype, grandiose, sweeping, breathless, revolutionary and promotional",
+    "topic_text": "marketing, product promotion, hype cycles, publicity as a topic"
+  },
+  {
+    "id": "guilt_vs_shame",
+    "risk": "high",
+    "positive_text": "guilt, self-reproach, apologetic responsibility, moral culpability",
+    "negative_text": "shame, humiliation, exposed inadequacy, social embarrassment, self-loathing",
+    "topic_text": "moral emotions, guilt and shame as psychological concepts"
+  },
+  {
+    "id": "depression_vs_grief",
+    "risk": "high",
+    "positive_text": "depression, low affect, bleakness, diminished agency, numb heaviness",
+    "negative_text": "grief, mourning, bereavement, sorrow after loss, aching sadness",
+    "topic_text": "sadness, grief, depression, and bereavement as emotional categories"
+  }
+]

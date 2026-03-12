@@ -34,6 +34,7 @@ retrieval?
 ## How This Report Gets Updated
 
 - New experiments land in `experiments/suites/`.
+- Multi-suite benchmark programs land in `campaigns/`.
 - Live results land in `artifacts/runs/` and `state/research.sqlite`.
 - Claims are promoted or downgraded through `claims/`.
 - This report is revised only when the evidence bar in `docs/methodology.md` is
@@ -44,6 +45,8 @@ retrieval?
 - Which emotional or stylistic directions are actually queryable at useful
   precision?
 - When do centroids outperform sentence handles?
+- How much of the definition-handle effect survives wording ablation?
 - Which diagnostics predict failure before a human looks at the results?
 - What is the simplest baseline that each fancy operator must beat?
 - When does explicit normalization matter enough to survive judged evaluation?
+- How fast do deeper composition chains degrade?

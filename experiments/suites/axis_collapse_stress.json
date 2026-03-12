@@ -1,0 +1,67 @@
+{
+  "suite_id": "axis_collapse_stress",
+  "title": "Axis collapse stress test",
+  "description": "Probe contrastive axes across well-separated and collapse-prone pole pairs.",
+  "question": "Which contrastive axes hold a useful direction, and which ones collapse because the poles are too entangled?",
+  "tags": ["contrast-axis", "axis-collapse"],
+  "variables": {
+    "axis": {
+      "from_json": "../../catalogs/axis_families.json"
+    },
+    "view": {
+      "from_json": "../../catalogs/views.json",
+      "limit": 1
+    },
+    "limit": [10]
+  },
+  "templates": [
+    {
+      "case_id_template": "{axis.id}__{axis.risk}__{view.id}__positive",
+      "description_template": "Positive pole for {axis.id} on {view.id}",
+      "tags": ["axis-baseline", "positive"],
+      "handles": [
+        {
+          "alias": "positive",
+          "text_template": "{axis.positive_text}"
+        }
+      ],
+      "sql_template": "SELECT uri, title, source::text, original_author, original_timestamp, embedding_voyage4 <=> @positive AS distance FROM {view.sql} ORDER BY distance LIMIT {limit};"
+    },
+    {
+      "case_id_template": "{axis.id}__{axis.risk}__{view.id}__contrast",
+      "description_template": "Contrast axis for {axis.id} on {view.id}",
+      "tags": ["axis", "contrast"],
+      "handles": [
+        {
+          "alias": "positive",
+          "text_template": "{axis.positive_text}"
+        },
+        {
+          "alias": "negative",
+          "text_template": "{axis.negative_text}"
+        }
+      ],
+      "sql_template": "SELECT uri, title, source::text, original_author, original_timestamp, embedding_voyage4 <=> contrast_axis(@positive, @negative) AS distance FROM {view.sql} ORDER BY distance LIMIT {limit};"
+    },
+    {
+      "case_id_template": "{axis.id}__{axis.risk}__{view.id}__contrast_minus_topic",
+      "description_template": "Contrast axis minus topic for {axis.id} on {view.id}",
+      "tags": ["axis", "contrast", "debias"],
+      "handles": [
+        {
+          "alias": "positive",
+          "text_template": "{axis.positive_text}"
+        },
+        {
+          "alias": "negative",
+          "text_template": "{axis.negative_text}"
+        },
+        {
+          "alias": "topic",
+          "text_template": "{axis.topic_text}"
+        }
+      ],
+      "sql_template": "SELECT uri, title, source::text, original_author, original_timestamp, embedding_voyage4 <=> unit_vector(debias_vector(contrast_axis(@positive, @negative), @topic)) AS distance FROM {view.sql} ORDER BY distance LIMIT {limit};"
+    }
+  ]
+}

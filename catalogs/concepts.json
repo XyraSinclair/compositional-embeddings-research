@@ -1,0 +1,38 @@
+[
+  {
+    "id": "guilt",
+    "keyword": "guilt",
+    "short_phrase": "feeling morally implicated and self-reproachful",
+    "definition": "writing or discussion marked by guilt, self-reproach, apologetic self-assessment, and lingering responsibility after wrongdoing",
+    "seed_a": "self-reproach after causing harm",
+    "seed_b": "apologetic moral responsibility",
+    "seed_c": "feeling unable to shake culpability"
+  },
+  {
+    "id": "depression",
+    "keyword": "depression",
+    "short_phrase": "low-affect bleakness and diminished agency",
+    "definition": "writing or discussion marked by depression, heaviness, low affect, diminished agency, bleakness, and numb self-observation",
+    "seed_a": "bleak low-energy introspection",
+    "seed_b": "diminished motivation and flat affect",
+    "seed_c": "numbness and heaviness"
+  },
+  {
+    "id": "ultrawattagedness",
+    "keyword": "ultrawattagedness",
+    "short_phrase": "extreme overclocked intensity and electric drive",
+    "definition": "writing or discussion marked by ultrawattagedness, extreme energetic intensity, overclocked ambition, electric forcefulness, and maximal drive",
+    "seed_a": "overclocked ambition",
+    "seed_b": "maximal energetic intensity",
+    "seed_c": "electric forcefulness and drive"
+  },
+  {
+    "id": "rigor",
+    "keyword": "rigor",
+    "short_phrase": "semantic precision and tightly bounded reasoning",
+    "definition": "writing or discussion marked by rigor, semantic precision, explicit assumptions, carefully bounded claims, and exact argument structure",
+    "seed_a": "carefully bounded claims",
+    "seed_b": "explicit assumptions and precision",
+    "seed_c": "exact argument structure"
+  }
+]
